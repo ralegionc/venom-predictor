@@ -1,0 +1,24 @@
+{
+  "total": 4723,
+  "label_counts": {
+    "ion_channel_blocker": 1383,
+    "phospholipase": 600,
+    "metalloprotease": 199,
+    "serine_protease": 246,
+    "three_finger_toxin": 603,
+    "conotoxin": 1064,
+    "dendrotoxin": 29,
+    "cytotoxin": 108,
+    "neurotoxin_presynaptic": 50,
+    "neurotoxin_postsynaptic": 25,
+    "hemotoxin": 0,
+    "myotoxin": 40,
+    "antimicrobial_peptide": 191,
+    "lectin": 186,
+    "hyaluronidase": 0,
+    "natriuretic_peptide": 47,
+    "bradykinin_potentiating": 11
+  },
+  "avg_labels_per_protein": 1.012492060661316,
+  "pct_multilabel": 0.24878255346178277
+}

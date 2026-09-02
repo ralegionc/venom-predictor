@@ -1,0 +1,66 @@
+# configs/esm2_650m.yaml
+# ESM-2 650M fine-tuning config (recommended baseline)
+# Requires: ~24GB GPU (e.g. A100 40GB, RTX 3090/4090)
+# For smaller GPUs, see esm2_150m.yaml or enable gradient_checkpointing
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+train_path: data/processed/train.parquet
+val_path:   data/processed/val.parquet
+test_path:  data/processed/test.parquet
+
+# ── Model ─────────────────────────────────────────────────────────────────────
+model_name: facebook/esm2_t33_650M_UR50D
+num_labels: 17
+
+# Pooling: mean | cls | concat
+pooling: mean
+
+# Fine-tuning strategy: full | last_n | lora | frozen
+finetune_mode: last_n
+num_unfrozen_layers: 6   # unfreeze last 6 of 33 transformer blocks
+
+# LoRA settings (only used if finetune_mode: lora)
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+# Head
+head_dropout: 0.1
+head_intermediate_size: null  # defaults to hidden_size // 2 = 512
+
+# ── Training ──────────────────────────────────────────────────────────────────
+epochs: 15
+batch_size: 16
+grad_accum_steps: 2   # effective batch size = 16 × 2 = 32
+
+max_length: 512       # truncate/pad sequences to this length
+
+# Optimizer
+base_lr: 5.0e-5       # backbone learning rate
+head_lr: 3.0e-4       # classification head LR
+weight_decay: 0.01
+llrd: 0.9             # layer-wise LR decay factor
+
+# Scheduler
+warmup_steps: 200     # linear warmup
+
+# Efficiency
+use_amp: true
+bf16: true            # use bfloat16 instead of float16 (more stable)
+gradient_checkpointing: false  # enable for <16GB GPUs (slower but saves VRAM)
+num_workers: 4
+use_weighted_sampler: true
+
+# Early stopping
+patience: 5
+
+# ── Checkpointing ─────────────────────────────────────────────────────────────
+checkpoint_dir: checkpoints
+run_name: null  # auto-generated if null
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+wandb: false
+wandb_project: venom-toxin-predictor
+
+# ── Device ────────────────────────────────────────────────────────────────────
+device: cuda  # cuda | cpu | mps

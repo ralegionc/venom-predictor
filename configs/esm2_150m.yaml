@@ -1,0 +1,41 @@
+# configs/esm2_150m.yaml
+# ESM-2 150M config — runs on ~8GB GPU or fast CPU
+# Lower performance than 650M but useful for prototyping
+
+train_path: data/processed/train.parquet
+val_path:   data/processed/val.parquet
+test_path:  data/processed/test.parquet
+
+model_name: facebook/esm2_t30_150M_UR50D
+num_labels: 17
+pooling: mean
+
+finetune_mode: last_n
+num_unfrozen_layers: 4
+
+head_dropout: 0.15
+head_intermediate_size: 256
+
+epochs: 20
+batch_size: 32
+grad_accum_steps: 1
+
+max_length: 512
+
+base_lr: 1.0e-4
+head_lr: 5.0e-4
+weight_decay: 0.01
+llrd: 0.9
+warmup_steps: 150
+
+use_amp: true
+bf16: false  # fp16 more compatible on older GPUs
+gradient_checkpointing: false
+num_workers: 4
+use_weighted_sampler: true
+
+patience: 7
+
+checkpoint_dir: checkpoints
+wandb: false
+device: cuda

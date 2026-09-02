@@ -1,0 +1,42 @@
+# configs/esm2_650m_lora.yaml
+# ESM-2 650M with LoRA — fine-tunes ~4M params instead of 650M
+# Fits on 12GB GPU. Comparable performance to last_n in low-data regimes.
+
+train_path: data/processed/train.parquet
+val_path:   data/processed/val.parquet
+test_path:  data/processed/test.parquet
+
+model_name: facebook/esm2_t33_650M_UR50D
+num_labels: 17
+pooling: mean
+
+finetune_mode: lora
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+head_dropout: 0.1
+
+epochs: 20
+batch_size: 16
+grad_accum_steps: 2
+
+max_length: 512
+
+base_lr: 3.0e-4    # higher LR is OK for LoRA (few params to update)
+head_lr: 5.0e-4
+weight_decay: 0.01
+llrd: 1.0          # no LLRD for LoRA (all adapters treated equally)
+warmup_steps: 200
+
+use_amp: true
+bf16: true
+gradient_checkpointing: true  # save VRAM for 650M
+num_workers: 4
+use_weighted_sampler: true
+
+patience: 7
+
+checkpoint_dir: checkpoints
+wandb: false
+device: cuda
