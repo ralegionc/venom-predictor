@@ -200,4 +200,4 @@ ArachnoServer and VenomKB files are included in `data/raw/` for future merging.
 
 ## License
 
-Not yet chosen. MIT would be consistent with the rest of these repositories.
+MIT. See [LICENSE](LICENSE).
